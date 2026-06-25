@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home Health Aide Certification Training</title>
+  <meta name="description" content="Professional Home Health Aide (HHA) training website with modules, quizzes, progress tracking, and a completion certificate.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="top-bar">
+    <div class="logo">HHA Training Academy</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#modules">Modules</a>
+      <a href="#progress">Progress</a>
+      <a href="#certificate">Certificate</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / INTRO -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>Home Health Aide Certification Training</h1>
+        <p>
+          A structured, competency-based training program for aspiring Home Health Aides.
+          Learn patient care, safety, communication, and professional standards—then prove your skills with quizzes and a completion certificate.
+        </p>
+
+        <div class="hero-actions">
+          <input type="text" id="learnerName" placeholder="Enter your full name" />
+          <button id="startProgramBtn">Start Program</button>
+        </div>
+
+        <p class="hero-note">Your name will appear on your certificate.</p>
+      </div>
+
+      <div class="hero-card">
+        <h2>Program Overview</h2>
+        <ul>
+          <li>10 Training Modules</li>
+          <li>Lessons, examples, and quizzes</li>
+          <li>Progress tracking</li>
+          <li>Downloadable completion certificate</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE LIST -->
+    <section id="modules" class="section">
+      <h2>Training Modules</h2>
+      <p class="section-subtitle">
+        Work through each module in order. Complete the quiz with a passing score to unlock the next module.
+      </p>
+
+      <div id="modulesContainer" class="modules-grid"></div>
+    </section>
+
+    <!-- MODULE DETAIL + QUIZ (ONE-SCREEN SYSTEM) -->
+    <section id="moduleDetail" class="section hidden">
+      <button class="back-btn" id="backToModulesBtn">&larr; Back to Modules</button>
+
+      <div id="moduleContent"></div>
+
+      <!-- QUIZ WILL BE INJECTED HERE BY app.js -->
+      <div id="quizQuestions"></div>
+      <p id="quizFeedback" class="quiz-feedback"></p>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress" class="section">
+      <h2>Your Progress</h2>
+
+      <div class="progress-wrapper">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="progressText">0% complete</p>
+      </div>
+
+      <ul id="progressList" class="progress-list"></ul>
+    </section>
+
+    <!-- CERTIFICATE -->
+    <section id="certificate" class="section">
+      <h2>Completion Certificate</h2>
+      <p class="section-subtitle">
+        Complete all modules with passing scores to unlock your certificate.
+      </p>
+
+      <div id="certificateLocked" class="certificate-locked">
+        Complete all modules to unlock your certificate.
+      </div>
+
+      <div id="certificateCard" class="certificate-card hidden">
+        <h3>Certificate of Completion</h3>
+        <p>This certifies that</p>
+        <h2 id="certName"></h2>
+        <p>has successfully completed the</p>
+        <p><strong>Home Health Aide Certification Training Program</strong></p>
+        <p id="certDate"></p>
+        <p>Program ID: HHA-101</p>
+
+        <button id="printCertBtn" class="primary-btn">Print / Save as PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> HHA Training Academy. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
